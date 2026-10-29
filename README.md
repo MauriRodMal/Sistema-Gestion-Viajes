@@ -99,4 +99,8 @@ Proyecto académico finalizado y probado funcionalmente en el entorno de desarro
 
 ## Autor
 
-Mauricio Rodríguez
+**Mauricio Rodriguez**
+
+GitHub: [@MauriRodMal](https://github.com/MauriRodMal)
+
+Repositorio: [Sistema-Gestion-Viajes](https://github.com/MauriRodMal/Sistema-Gestion-Viajes)
