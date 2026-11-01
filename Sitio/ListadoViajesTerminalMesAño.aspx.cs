@@ -24,8 +24,7 @@ public partial class ListadoViajesTerminalMesAño : System.Web.UI.Page
     {
         try
         {
-            List<Terminal> colTerminales =
-                NegocioTerminal.ListadoTerminales();
+            List<Terminal> colTerminales = NegocioTerminal.ListadoTerminales();
 
             ddlTerminales.Items.Clear();
 
@@ -36,13 +35,11 @@ public partial class ListadoViajesTerminalMesAño : System.Web.UI.Page
                 ddlTerminales.DataValueField = "Codigo";
                 ddlTerminales.DataBind();
 
-                ddlTerminales.Items.Insert(
-                    0, new ListItem("Seleccionar terminal", ""));
+                ddlTerminales.Items.Insert(0, new ListItem("Seleccionar terminal", ""));
             }
             else
             {
-                ddlTerminales.Items.Add(
-                    new ListItem("No hay terminales disponibles", ""));
+                ddlTerminales.Items.Add(new ListItem("No hay terminales disponibles", ""));
 
                 lblError.ForeColor = Color.Blue;
                 lblError.Text = "No existen terminales disponibles.";
@@ -74,33 +71,28 @@ public partial class ListadoViajesTerminalMesAño : System.Web.UI.Page
             gvViajes.DataSource = null;
             gvViajes.DataBind();
 
-            if (ddlTerminales.SelectedIndex <= 0 ||
-                string.IsNullOrWhiteSpace(ddlTerminales.SelectedValue))
+            if (ddlTerminales.SelectedIndex <= 0 || string.IsNullOrWhiteSpace(ddlTerminales.SelectedValue))
             {
                 throw new Exception("Seleccione una terminal.");
             }
 
             int mes;
 
-            if (!int.TryParse(ddlmes.SelectedValue, out mes) ||
-                mes < 1 || mes > 12)
+            if (!int.TryParse(ddlmes.SelectedValue, out mes) || mes < 1 || mes > 12)
             {
                 throw new Exception("Seleccione un mes válido.");
             }
 
             int año;
 
-            if (!int.TryParse(txtAño.Text.Trim(), out año) ||
-                año < 1753 || año > 9999)
+            if (!int.TryParse(txtAño.Text.Trim(), out año) || año < 1753 || año > 9999)
             {
-                throw new Exception(
-                    "Ingrese un año válido entre 1753 y 9999.");
+                throw new Exception("Ingrese un año válido entre 1753 y 9999.");
             }
 
             string codigoTerminal = ddlTerminales.SelectedValue;
 
-            List<Viajes> colViajesTMA =
-                NegocioViaje.ListadoVMA(codigoTerminal, mes, año);
+            List<Viajes> colViajesTMA = NegocioViaje.ListadoVMA(codigoTerminal, mes, año);
 
             if (colViajesTMA != null && colViajesTMA.Count > 0)
             {
@@ -110,8 +102,7 @@ public partial class ListadoViajesTerminalMesAño : System.Web.UI.Page
             else
             {
                 lblError.ForeColor = Color.Blue;
-                lblError.Text =
-                    "No hay viajes para la terminal y el período indicados.";
+                lblError.Text = "No hay viajes para la terminal y el período indicados.";
             }
         }
         catch (Exception ex)
