@@ -70,14 +70,12 @@ public partial class ListadoTerminales : System.Web.UI.Page
 
     private List<Terminal> DatosTerminalesNacionales()
     {
-        return NegocioTerminal.ListadoTerminales()
-            .FindAll(t => t is TermNacional);
+        return NegocioTerminal.ListadoTerminales().FindAll(t => t is TermNacional);
     }
 
     private List<Terminal> DatosTerminalesInternacionales()
     {
-        return NegocioTerminal.ListadoTerminales()
-            .FindAll(t => t is TermInternacional);
+        return NegocioTerminal.ListadoTerminales().FindAll(t => t is TermInternacional);
     }
     protected string ObtenerMostrar(object item)
     {
