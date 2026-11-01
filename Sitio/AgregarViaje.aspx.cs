@@ -37,17 +37,14 @@ public partial class AgregarViaje : System.Web.UI.Page
             List<Terminal> colTerm = Session["Terminal"] as List<Terminal>;
 
             if (colComp == null || colTerm == null)
-                throw new Exception(
-                    "No se pudieron recuperar los datos. Vuelva a cargar la página.");
+                throw new Exception("No se pudieron recuperar los datos. Vuelva a cargar la página.");
 
-            Compania comp = colComp.Find(
-                c => c.Nombre == ddlCompania.SelectedValue);
+            Compania comp = colComp.Find(c => c.Nombre == ddlCompania.SelectedValue);
 
             if (comp == null)
                 throw new Exception("La compañía seleccionada no es válida.");
 
-            Terminal term = colTerm.Find(
-                t => t.Codigo == ddlTerminal.SelectedValue);
+            Terminal term = colTerm.Find(t => t.Codigo == ddlTerminal.SelectedValue);
 
             if (term == null)
                 throw new Exception("La terminal seleccionada no es válida.");
@@ -55,17 +52,13 @@ public partial class AgregarViaje : System.Web.UI.Page
             DateTime fHSal = ConvertirFecha(true);
             DateTime fHLleg = ConvertirFecha(false);
 
-            int cantP = ConvertirEntero(
-                txtCantPasa.Text, "cantidad de pasajeros");
+            int cantP = ConvertirEntero(txtCantPasa.Text, "cantidad de pasajeros");
 
-            double precio = ConvertirDecimal(
-                txtPrecio.Text, "precio");
+            double precio = ConvertirDecimal(txtPrecio.Text, "precio");
 
-            int anden = ConvertirEntero(
-                txtAnden.Text, "andén");
+            int anden = ConvertirEntero(txtAnden.Text, "andén");
 
-            Viajes viaje = new Viajes(
-                0, cantP, anden, fHSal, fHLleg, precio, term, comp);
+            Viajes viaje = new Viajes(0, cantP, anden, fHSal, fHLleg, precio, term, comp);
 
             NegocioViaje.AgregarViaje(viaje);
 
@@ -107,8 +100,7 @@ public partial class AgregarViaje : System.Web.UI.Page
                 ddlCompania.DataValueField = "Nombre";
                 ddlCompania.DataBind();
 
-                ddlCompania.Items.Insert(
-                    0, new ListItem("Seleccionar compañía", ""));
+                ddlCompania.Items.Insert(0, new ListItem("Seleccionar compañía", ""));
             }
 
             if (colTerm != null && colTerm.Count > 0)
@@ -118,8 +110,7 @@ public partial class AgregarViaje : System.Web.UI.Page
                 ddlTerminal.DataValueField = "Codigo";
                 ddlTerminal.DataBind();
 
-                ddlTerminal.Items.Insert(
-                    0, new ListItem("Seleccionar terminal", ""));
+                ddlTerminal.Items.Insert(0, new ListItem("Seleccionar terminal", ""));
             }
 
             if (colComp == null || colComp.Count == 0)
@@ -168,43 +159,30 @@ public partial class AgregarViaje : System.Web.UI.Page
 
     private DateTime ConvertirFecha(bool esSalida)
     {
-        string fecha = esSalida
-            ? txtFechaSal.Text.Trim()
-            : txtFechaLleg.Text.Trim();
+        string fecha = esSalida ? txtFechaSal.Text.Trim() : txtFechaLleg.Text.Trim();
 
-        string hora = esSalida
-            ? txtHoraSal.Text.Trim()
-            : txtHoraLleg.Text.Trim();
+        string hora = esSalida ? txtHoraSal.Text.Trim() : txtHoraLleg.Text.Trim();
 
-        string nombreCampo = esSalida
-            ? "fecha y hora de salida"
-            : "fecha y hora de llegada";
+        string nombreCampo = esSalida ? "fecha y hora de salida" : "fecha y hora de llegada";
 
-        if (string.IsNullOrWhiteSpace(fecha) ||
-            string.IsNullOrWhiteSpace(hora))
+        if (string.IsNullOrWhiteSpace(fecha) || string.IsNullOrWhiteSpace(hora))
         {
-            throw new Exception(
-                "Debe completar la " + nombreCampo + ".");
+            throw new Exception("Debe completar la " + nombreCampo + ".");
         }
 
         DateTime fechaHora;
 
-        bool valido = DateTime.TryParseExact(
-            fecha + " " + hora,
+        bool valido = DateTime.TryParseExact(fecha + " " + hora,
             new string[]
             {
                 "yyyy-MM-dd HH:mm",
                 "dd/MM/yyyy HH:mm"
             },
-            CultureInfo.InvariantCulture,
-            DateTimeStyles.None,
-            out fechaHora);
+            CultureInfo.InvariantCulture, DateTimeStyles.None, out fechaHora);
 
         if (!valido)
         {
-            throw new Exception(
-                "La " + nombreCampo +
-                " no tiene un formato válido.");
+            throw new Exception("La " + nombreCampo + " no tiene un formato válido.");
         }
 
         return fechaHora;
@@ -216,25 +194,19 @@ public partial class AgregarViaje : System.Web.UI.Page
 
         if (string.IsNullOrWhiteSpace(dato))
         {
-            throw new Exception(
-                "El campo " + nombreCampo.ToUpper() +
-                " no puede estar vacío.");
+            throw new Exception("El campo " + nombreCampo.ToUpper() + " no puede estar vacío.");
         }
 
         if (!Regex.IsMatch(dato, @"^[0-9]+$"))
         {
-            throw new Exception(
-                "El campo " + nombreCampo.ToUpper() +
-                " debe contener solamente números enteros.");
+            throw new Exception("El campo " + nombreCampo.ToUpper() + " debe contener solamente números enteros.");
         }
 
         int valor;
 
         if (!int.TryParse(dato, out valor))
         {
-            throw new Exception(
-                "El valor del campo " + nombreCampo.ToUpper() +
-                " no es válido.");
+            throw new Exception("El valor del campo " + nombreCampo.ToUpper() +" no es válido.");
         }
 
         return valor;
@@ -246,34 +218,21 @@ public partial class AgregarViaje : System.Web.UI.Page
 
         if (string.IsNullOrWhiteSpace(dato))
         {
-            throw new Exception(
-                "El campo " + nombreCampo.ToUpper() +
-                " no puede estar vacío.");
+            throw new Exception("El campo " + nombreCampo.ToUpper() + " no puede estar vacío.");
         }
 
         double valor;
 
-        bool valido = double.TryParse(
-            dato,
-            NumberStyles.Number,
-            CultureInfo.CurrentCulture,
-            out valor);
+        bool valido = double.TryParse(dato, NumberStyles.Number, CultureInfo.CurrentCulture, out valor);
 
         if (!valido)
         {
-            valido = double.TryParse(
-                dato,
-                NumberStyles.Number,
-                CultureInfo.InvariantCulture,
-                out valor);
+            valido = double.TryParse(dato, NumberStyles.Number, CultureInfo.InvariantCulture, out valor);
         }
 
-        if (!valido || double.IsNaN(valor) ||
-            double.IsInfinity(valor))
+        if (!valido || double.IsNaN(valor) || double.IsInfinity(valor))
         {
-            throw new Exception(
-                "El campo " + nombreCampo.ToUpper() +
-                " debe contener un número válido.");
+            throw new Exception("El campo " + nombreCampo.ToUpper() + " debe contener un número válido.");
         }
 
         return valor;
