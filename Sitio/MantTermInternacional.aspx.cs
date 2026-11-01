@@ -71,8 +71,7 @@ public partial class MantTermInternacional : System.Web.UI.Page
 
             if (terminal is TermInternacional)
             {
-                TermInternacional terminalInternacional =
-                    (TermInternacional)terminal;
+                TermInternacional terminalInternacional = (TermInternacional)terminal;
 
                 txtCiudad.Text = terminalInternacional.NombreCiudad;
                 txtPais.Text = terminalInternacional.Pais;
@@ -125,8 +124,7 @@ public partial class MantTermInternacional : System.Web.UI.Page
             string ciudad = txtCiudad.Text.Trim();
             string pais = txtPais.Text.Trim();
 
-            TermInternacional terminal =
-                new TermInternacional(codigo, ciudad, pais);
+            TermInternacional terminal = new TermInternacional(codigo, ciudad, pais);
 
             NegocioTerminal.AgregarTerm(terminal);
 
@@ -146,8 +144,7 @@ public partial class MantTermInternacional : System.Web.UI.Page
     {
         try
         {
-            TermInternacional terminal =
-                Session["TerminalInternacional"] as TermInternacional;
+            TermInternacional terminal = Session["TerminalInternacional"] as TermInternacional;
 
             if (terminal == null)
                 throw new Exception("Primero debés buscar una terminal internacional para modificarla.");
@@ -175,8 +172,7 @@ public partial class MantTermInternacional : System.Web.UI.Page
     {
         try
         {
-            TermInternacional terminal =
-                Session["TerminalInternacional"] as TermInternacional;
+            TermInternacional terminal = Session["TerminalInternacional"] as TermInternacional;
 
             if (terminal == null)
                 throw new Exception("Primero debés buscar una terminal internacional para eliminarla.");
