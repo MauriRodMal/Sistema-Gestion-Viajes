@@ -21,8 +21,7 @@ public partial class ListadoTodasLasCompañias : System.Web.UI.Page
         {
             lblError.Text = "";
 
-            List<Compania> colCompanias =
-                NegocioCompania.ListarCompania();
+            List<Compania> colCompanias = NegocioCompania.ListarCompania();
 
             Session["ListadoCompañias"] = colCompanias;
 
